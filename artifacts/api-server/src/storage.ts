@@ -1343,6 +1343,7 @@ export class DatabaseStorage implements IStorage {
       await tx.delete(dictionarySuggestions).where(eq(dictionarySuggestions.userId, userId));
       await tx.delete(dictionaryLibraryImports).where(eq(dictionaryLibraryImports.userId, userId));
       await tx.delete(whoopTokens).where(eq(whoopTokens.userId, userId));
+      await tx.execute(sql`DELETE FROM claude_connector_tokens WHERE user_id = ${userId}`);
       await tx.delete(passwordResetTokens).where(eq(passwordResetTokens.userId, userId));
       // Sign the user out everywhere.
       await tx.delete(sessions).where(sql`${sessions.sess}->>'userId' = ${userId}`);

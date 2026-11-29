@@ -34,6 +34,7 @@ import type { Skill } from "@shared/schema";
 import { pickableSkills, skillDisplayCode } from "@/lib/training-utils";
 import { PageLayout } from "@/components/page-layout";
 import { PageHeader } from "@/components/page-header";
+import { ClaudeConnectorCard } from "@/components/claude-connector-card";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { Switch } from "@/components/ui/switch";
@@ -1081,6 +1082,17 @@ export default function SettingsPage() {
                       </div>
                     )}
                   </div>
+                </div>
+              </div>
+
+              {/* ── Connected Apps ── */}
+              <div>
+                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground/60 px-1 mb-2.5 flex items-center gap-2">
+                  <span className="w-3 h-px bg-[hsl(var(--page-accent)/0.5)]" />
+                  Connected Apps
+                </p>
+                <div className="rounded-2xl border border-white/[0.07] bg-white/[0.025] divide-y divide-white/[0.05] overflow-hidden">
+                  <ClaudeConnectorCard isOnline={isOnline} />
                 </div>
               </div>
             </div>{/* closes space-y-5 */}
