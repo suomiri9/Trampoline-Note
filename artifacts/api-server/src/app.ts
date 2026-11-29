@@ -8,6 +8,8 @@ import { appCors, isAppRequest } from "./app-client";
 import { serveStatic } from "./static";
 import { ensureFileStore } from "./file-store";
 import { seedFigDictionary } from "./dictionary-fig-seed";
+import { ensureConnectorTokenTable } from "./claude-connector-tokens";
+import { registerClaudeConnectorRoutes } from "./routes/claude-connector";
 
 const app: Express = express();
 
@@ -34,6 +36,9 @@ app.use(appCors);
 app.use((req, res, next) => {
   if (["GET", "HEAD", "OPTIONS"].includes(req.method)) return next();
   if (isAppRequest(req)) return next();
+  // The Claude connector authenticates with the token in its URL, never with
+  // the session cookie, so a cross-origin POST there can't ride a login.
+  if (req.path.startsWith("/api/mcp/")) return next();
   const origin = req.get("origin");
   if (!origin) return next();
   const forwardedHost = req.get("x-forwarded-host")?.split(",")[0]?.trim();
@@ -53,8 +58,10 @@ app.use("/api", router);
 export async function initializeApp(): Promise<Express> {
   await ensureFileStore();
   await seedFigDictionary();
+  await ensureConnectorTokenTable();
   await setupAuth(app);
   registerRoutes(app);
+  registerClaudeConnectorRoutes(app);
   if (process.env["SERVE_STATIC"] === "true") {
     logger.info({ mounted: serveStatic(app) }, "Serving web app builds");
   }
