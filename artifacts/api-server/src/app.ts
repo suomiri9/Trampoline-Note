@@ -10,6 +10,8 @@ import { ensureFileStore } from "./file-store";
 import { seedFigDictionary } from "./dictionary-fig-seed";
 import { ensureConnectorTokenTable } from "./claude-connector-tokens";
 import { registerClaudeConnectorRoutes } from "./routes/claude-connector";
+import { ensureHealthTables } from "./health-links";
+import { registerHealthHubRoutes } from "./routes/health-hub";
 
 const app: Express = express();
 
@@ -59,9 +61,11 @@ export async function initializeApp(): Promise<Express> {
   await ensureFileStore();
   await seedFigDictionary();
   await ensureConnectorTokenTable();
+  await ensureHealthTables();
   await setupAuth(app);
   registerRoutes(app);
   registerClaudeConnectorRoutes(app);
+  registerHealthHubRoutes(app);
   if (process.env["SERVE_STATIC"] === "true") {
     logger.info({ mounted: serveStatic(app) }, "Serving web app builds");
   }

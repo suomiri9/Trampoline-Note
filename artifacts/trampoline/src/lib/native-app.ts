@@ -111,6 +111,13 @@ export function installAppApiAccess(): void {
   };
 }
 
+/** Where to send the browser to start "Sign in with Withings" (Health hub). */
+export function withingsAuthUrl(): string {
+  if (!isNativeApp) return "/api/withings/auth";
+  const token = getSessionToken() ?? "";
+  return `${API_ORIGIN}/api/withings/auth?app_token=${encodeURIComponent(token)}`;
+}
+
 /** Where to send the browser to start "Sign in with WHOOP". */
 export function whoopAuthUrl(): string {
   if (!isNativeApp) return "/api/whoop/auth";
