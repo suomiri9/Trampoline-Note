@@ -1,0 +1,437 @@
+<div class="pw">
+  <!-- ───────── TODAY ───────── -->
+  <section class="pane" id="tab-today">
+    <header class="top">
+      <div>
+        <span class="tdate" data-draw="pwDate">—</span>
+        <h1 class="ttl"><span data-draw="pwTitle">Today</span></h1>
+      </div>
+      <div class="daynav">
+        <button type="button" class="dn-btn" data-step="-1" aria-label="Previous day">‹</button>
+        <button type="button" class="dn-btn dn-next" data-step="1" aria-label="Next day">›</button>
+      </div>
+    </header>
+
+    <div class="card sugg" id="suggestion" data-embeddable>
+      <h2><span class="spark-ic" aria-hidden="true">✦</span> Suggestion</h2>
+      <span data-draw="pwSuggest" data-source="coach"></span>
+      <p data-s="push" hidden>Hi Rino, recovery is green. Your body can take a hard day: full routines, new skills or a heavy leg session.</p>
+      <p data-s="maintain" hidden>Hi Rino, recovery is yellow. Train as planned, but keep full routines and maximal jumps to a moderate number.</p>
+      <p data-s="restore" hidden>Hi Rino, recovery is red. Keep today light: technique drills, short turns and mobility.</p>
+      <p data-s="none" hidden>Hi Rino, there's no Whoop recovery for this day yet. Check back once your Whoop has synced.</p>
+      <p data-s="overreach" hidden>Your last week was a lot harder than you're used to, so your strain target is one step lower. Plan a lighter day soon.</p>
+      <p data-s="vitals" hidden>Your breathing rate or skin temperature is up on your normal, which often comes before getting sick. Take it easy and watch how you feel.</p>
+      <p data-s="debt" hidden>You're over 2 hours short on sleep across the last 3 nights. Aim for an early night; your bedtime is on the Sleep page.</p>
+    </div>
+
+    <div class="grid2">
+      <div role="button" tabindex="0" class="card cardbtn" data-open="energy">
+        <span class="ch"><span>Body Energy</span><span class="ic">⚡</span></span>
+        <span class="cb" data-draw="energyCard" data-source="recovery sleep whoop_workouts"></span>
+      </div>
+      <div role="button" tabindex="0" class="card cardbtn" data-open="metric:stress">
+        <span class="ch"><span>Stress</span><span class="ic">≈</span></span>
+        <span class="cb" data-draw="stressCard" data-source="stress"></span>
+      </div>
+      <div role="button" tabindex="0" class="card cardbtn" data-open="metric:recovery">
+        <span class="ch"><span>Recovery</span><span class="ic">↻</span></span>
+        <span class="cb" data-draw="recCard" data-source="daily"></span>
+      </div>
+      <div role="button" tabindex="0" class="card cardbtn" data-open="exertion">
+        <span class="ch"><span>Exertion</span><span class="ic">◠</span></span>
+        <span class="cb" data-draw="exCard" data-source="daily coach"></span>
+      </div>
+    </div>
+    <div role="button" tabindex="0" class="card cardbtn" data-open="load">
+      <span class="ch"><span>Training Load</span><span class="ic">›</span></span>
+      <span class="cb" data-draw="loadCard" data-source="pmc"></span>
+    </div>
+
+    <div role="button" tabindex="0" class="card cardbtn" data-open="sleep">
+      <span class="ch"><span>Sleep</span><span class="ic">☾</span></span>
+      <span class="cb" data-draw="sleepCard" data-source="sleep sleep_coach"></span>
+    </div>
+
+    <div class="card" id="body-metrics" data-embeddable>
+      <h2>Body Metrics</h2>
+      <div class="bms">
+        <div role="button" tabindex="0" class="bm" data-open="metric:hrv"><span class="ic">♥</span><span class="bl">HRV</span><span class="bmv" data-draw="bmCol" data-m="hrv" data-source="daily"></span></div>
+        <div role="button" tabindex="0" class="bm" data-open="metric:rhr"><span class="ic">❤</span><span class="bl">RHR</span><span class="bmv" data-draw="bmCol" data-m="rhr" data-source="daily"></span></div>
+        <div role="button" tabindex="0" class="bm" data-open="metric:resp"><span class="ic">◍</span><span class="bl">Breath</span><span class="bmv" data-draw="bmCol" data-m="resp" data-source="daily"></span></div>
+        <div role="button" tabindex="0" class="bm" data-open="metric:spo2"><span class="ic">💧</span><span class="bl">SpO₂</span><span class="bmv" data-draw="bmCol" data-m="spo2" data-source="daily"></span></div>
+        <div role="button" tabindex="0" class="bm" data-open="metric:skin"><span class="ic">🌡</span><span class="bl">Temp</span><span class="bmv" data-draw="bmCol" data-m="skin" data-source="daily"></span></div>
+      </div>
+    </div>
+
+    <h2 class="sec">Workouts</h2>
+    <div class="card" id="my-day" data-embeddable>
+      <ul class="act" data-draw="myDay" data-source="sleep whoop_workouts tramp_load gym"></ul>
+    </div>
+  </section>
+
+  <!-- ───────── HEALTH ───────── -->
+  <section class="pane" id="tab-health" hidden>
+    <h1 class="ttl big1">Health</h1>
+    <h2 class="sec">Body Metrics</h2>
+    <div class="tiles2">
+      <div role="button" tabindex="0" class="tile2" data-open="metric:hrv"><span class="tn">HRV<span class="chev">›</span></span><span class="tb" data-draw="pwTile" data-m="hrv" data-source="daily"></span></div>
+      <div role="button" tabindex="0" class="tile2" data-open="metric:rhr"><span class="tn">Resting HR<span class="chev">›</span></span><span class="tb" data-draw="pwTile" data-m="rhr" data-source="daily"></span></div>
+      <div role="button" tabindex="0" class="tile2" data-open="metric:resp"><span class="tn">Respiratory Rate<span class="chev">›</span></span><span class="tb" data-draw="pwTile" data-m="resp" data-source="daily"></span></div>
+      <div role="button" tabindex="0" class="tile2" data-open="metric:spo2"><span class="tn">Blood Oxygen<span class="chev">›</span></span><span class="tb" data-draw="pwTile" data-m="spo2" data-source="daily"></span></div>
+      <div role="button" tabindex="0" class="tile2" data-open="metric:skin"><span class="tn">Skin Temp<span class="chev">›</span></span><span class="tb" data-draw="pwTile" data-m="skin" data-source="daily"></span></div>
+      <div role="button" tabindex="0" class="tile2" data-open="metric:stress"><span class="tn">Stress<span class="chev">›</span></span><span class="tb" data-draw="pwTile" data-m="stress" data-source="stress"></span></div>
+      <div role="button" tabindex="0" class="tile2" data-open="metric:recovery"><span class="tn">Recovery<span class="chev">›</span></span><span class="tb" data-draw="pwTile" data-m="recovery" data-source="daily"></span></div>
+      <div role="button" tabindex="0" class="tile2" data-open="metric:weight"><span class="tn">Weight<span class="chev">›</span></span><span class="tb" data-draw="pwTile" data-m="weight" data-source="weight"></span></div>
+    </div>
+    <h2 class="sec">Sleep</h2>
+    <div class="tiles2">
+      <div role="button" tabindex="0" class="tile2" data-open="metric:sleep"><span class="tn">Sleep Duration<span class="chev">›</span></span><span class="tb" data-draw="pwTile" data-m="sleep" data-source="daily"></span></div>
+      <div role="button" tabindex="0" class="tile2" data-open="metric:perf"><span class="tn">Sleep Quality<span class="chev">›</span></span><span class="tb" data-draw="pwTile" data-m="perf" data-source="daily"></span></div>
+      <div role="button" tabindex="0" class="tile2" data-open="metric:deep"><span class="tn">Deep Sleep<span class="chev">›</span></span><span class="tb" data-draw="pwTile" data-m="deep" data-source="daily"></span></div>
+      <div role="button" tabindex="0" class="tile2" data-open="metric:rem"><span class="tn">REM Sleep<span class="chev">›</span></span><span class="tb" data-draw="pwTile" data-m="rem" data-source="daily"></span></div>
+    </div>
+    <h2 class="sec">Activity</h2>
+    <div class="tiles2">
+      <div role="button" tabindex="0" class="tile2" data-open="metric:z13"><span class="tn">Zone 1–3 / wk<span class="chev">›</span></span><span class="tb" data-draw="pwTile" data-m="z13" data-source="weekly"></span></div>
+      <div role="button" tabindex="0" class="tile2" data-open="metric:z45"><span class="tn">Zone 4–5 / wk<span class="chev">›</span></span><span class="tb" data-draw="pwTile" data-m="z45" data-source="weekly"></span></div>
+      <div role="button" tabindex="0" class="tile2" data-open="metric:hours"><span class="tn">Training time / wk<span class="chev">›</span></span><span class="tb" data-draw="pwTile" data-m="hours" data-source="weekly"></span></div>
+      <div role="button" tabindex="0" class="tile2" data-open="metric:strain"><span class="tn">Exertion<span class="chev">›</span></span><span class="tb" data-draw="pwTile" data-m="strain" data-source="daily"></span></div>
+      <div role="button" tabindex="0" class="tile2" data-open="metric:gym"><span class="tn">Gym sets / wk<span class="chev">›</span></span><span class="tb" data-draw="pwTile" data-m="gym" data-source="weekly"></span></div>
+      <div role="button" tabindex="0" class="tile2" data-open="metric:skills"><span class="tn">Trampoline skills / wk<span class="chev">›</span></span><span class="tb" data-draw="pwTile" data-m="skills" data-source="weekly"></span></div>
+    </div>
+    <p class="sub">Weekly tiles show your last full week. "Normal" means within your own average ± one standard deviation over the 30 days (or 8 weeks) before.</p>
+  </section>
+
+  <!-- ───────── JOURNAL ───────── -->
+  <section class="pane" id="tab-journal" hidden>
+    <h1 class="ttl big1">Journal</h1>
+    <div class="card" id="journal-log">
+      <h2>Journal</h2>
+      <p class="sub">Tick what happened on a day, like Whoop's journal. After a few weeks of entries you'll see which habits raise or lower your next-morning recovery. Only you can see your entries.</p>
+      <form class="jr-form">
+        <div class="jr-row">
+          <label>Day <input type="date" class="jr-date" name="day" aria-label="Day to log"></label>
+          <span class="jr-state" data-draw="journalSync" data-source="journal">—</span>
+        </div>
+        <fieldset class="jr-tags">
+          <legend class="sub">What happened that day?</legend>
+          <label><input type="checkbox" name="alcohol"> Alcohol</label>
+          <label><input type="checkbox" name="late_meal"> Ate within 2 h of bed</label>
+          <label><input type="checkbox" name="caffeine"> Caffeine after 3 pm</label>
+          <label><input type="checkbox" name="screens"> Phone in bed</label>
+          <label><input type="checkbox" name="stress"> Felt stressed</label>
+          <label><input type="checkbox" name="sore"> Sore or niggly</label>
+          <label><input type="checkbox" name="sick"> Feeling sick</label>
+          <label><input type="checkbox" name="travel"> Travel or jet lag</label>
+          <label><input type="checkbox" name="competition"> Competition</label>
+          <label><input type="checkbox" name="stretch"> Stretched or rolled</label>
+          <label><input type="checkbox" name="hydrated"> Drank plenty of water</label>
+          <label><input type="checkbox" name="nap"> Napped</label>
+        </fieldset>
+        <textarea class="jr-note" name="note" maxlength="300" placeholder="Note (optional)" aria-label="Note"></textarea>
+        <div class="jr-row">
+          <button type="submit" class="jr-save">Save day</button>
+          <span class="jr-ok sub" hidden>Saved.</span>
+          <span class="jr-bad sub" hidden>That wasn't saved. Try again.</span>
+        </div>
+      </form>
+    </div>
+
+    <div class="card" id="journal-impact" data-embeddable>
+      <h2>What moves your recovery</h2>
+      <div class="tbl">
+        <table data-source="journal_impact" data-row-key="tag">
+          <thead><tr><th data-field="tag">Habit</th><th class="num" data-field="days">Days</th><th class="num" data-field="with">Recovery after</th><th class="num" data-field="without">Other days</th><th class="num" data-field="diff">Difference</th></tr></thead>
+          <tbody data-draw="impactRows"></tbody>
+        </table>
+      </div>
+      <p class="sub">Next-morning Whoop recovery after days you ticked a habit, against days you logged without it. The difference shows once there are 3 days each way. It's a pattern, not proof of cause.</p>
+    </div>
+
+    <div class="card" id="journal-history">
+      <h2>Recent entries</h2>
+      <ul class="act" data-draw="journalRows" data-source="journal"></ul>
+    </div>
+  
+  </section>
+
+  <!-- ───────── WORKOUTS ───────── -->
+  <section class="pane" id="tab-workouts" hidden>
+    <h1 class="ttl big1">Workouts</h1>
+    <div class="card" id="workout-history" data-embeddable>
+      <span class="ch"><span>Workout History</span></span>
+      <div class="split" data-draw="histCard" data-source="whoop_workouts"></div>
+    </div>
+    <div class="card" id="monthly-recap" data-embeddable>
+      <div class="ch"><span>Monthly Recap</span><span class="mrnav"><button type="button" class="mr-step" data-step="-1" aria-label="Previous month">‹</button><button type="button" class="mr-step" data-step="1" aria-label="Next month">›</button></span></div>
+      <div class="mr" data-draw="monthCal" data-source="whoop_workouts daily_load daily"></div>
+    </div>
+    <div role="button" tabindex="0" class="card cardbtn" data-open="exertion">
+      <span class="ch"><span>Recovery vs Exertion</span><span class="ic">›</span></span>
+      <span class="split" data-draw="rvxCard" data-source="coach"></span>
+    </div>
+    <div role="button" tabindex="0" class="card cardbtn" data-open="load">
+      <span class="ch"><span>Training Load</span><span class="ic">›</span></span>
+      <span class="cb" data-draw="loadCard" data-source="pmc"></span>
+    </div>
+    <div class="card" id="hr-zones" data-embeddable>
+      <span class="ch"><span>Workout Heart Rate Zone</span><span class="mut sm">Last 30 days</span></span>
+      <div data-draw="zoneCard" data-source="whoop_workouts"></div>
+    </div>
+    <div class="card" id="load-focus" data-embeddable>
+      <span class="ch"><span>Training Load Focus</span><span class="mut sm">Last 30 days</span></span>
+      <div data-draw="focusCard" data-source="whoop_workouts"></div>
+    </div>
+    <section class="card ml" id="muscle-load" data-embeddable>
+      <div class="ml-head">
+        <h2>Muscle load</h2>
+        <div class="ml-mode" role="group" aria-label="Color muscles by">
+          <button type="button" class="ml-modebtn is-on" data-mode="load">Load</button>
+          <button type="button" class="ml-modebtn" data-mode="recovery">Recovery</button>
+        </div>
+      </div>
+      <div class="seg" role="tablist" aria-label="Muscle load time range">
+        <button type="button" class="ml-tab is-on" data-range="7" role="tab">7 Days</button>
+        <button type="button" class="ml-tab" data-range="30" role="tab">30 Days</button>
+        <button type="button" class="ml-tab" data-range="90" role="tab">90 Days</button>
+      </div>
+      <p class="ml-range" data-draw="rangeLabel">—</p>
+      <div class="ml-figure">
+        <div class="body chart" id="muscle-body" data-draw="muscleBody" data-source="muscle_status"></div>
+        <div class="legend ml-legend" data-draw="bodyLegend"></div>
+      </div>
+      <div class="ml-block" id="training-sets">
+        <h3>Training load</h3><span class="sub">Gym working sets plus trampoline, counted as estimated sets</span>
+        <div class="legend"><span><span class="sw" data-draw="swGym"></span>Gym (Hevy)</span><span><span class="sw" data-draw="swTramp"></span>Trampoline (Trampoline Note)</span></div>
+        <div class="chart ml-bars" data-draw="setBars" data-source="daily_load"></div>
+      </div>
+      <div class="ml-block" id="trampoline-skills">
+        <h3>Trampoline skills</h3><span class="sub">Skills logged in your training menu, with routines and connections counted skill by skill</span>
+        <div class="chart ml-bars" data-draw="skillBars" data-source="daily_load"></div>
+      </div>
+      <div class="ml-block" id="training-volume">
+        <h3>Gym volume</h3><span class="sub">Total weight lifted (kg)</span>
+        <div class="chart ml-bars" data-draw="volBars" data-source="daily_load"></div>
+      </div>
+      <details id="muscle-table">
+        <summary>Muscle groups trained</summary>
+        <div class="tbl">
+          <table data-source="muscle_status" data-row-key="muscle">
+            <thead><tr><th data-field="muscle">Muscle</th><th data-field="recovery">Recovered</th><th class="num" data-field="sets7">7 days</th><th class="num" data-field="sets30">30 days</th><th class="num" data-field="sets90">90 days</th><th data-field="last">Last trained</th></tr></thead>
+            <tbody data-draw="muscleRows"></tbody>
+          </table>
+        </div>
+        <p>Gym: each working set in Hevy counts toward the exercise's main muscle. Trampoline: every skill in your training notes is counted, with routines and connections split into their skills, ×2 and ×3 multiplied out, and two build-up jumps per turn. Every skill and jump loads calves, quads and glutes; somersaults add abs, lower back and shoulders; twists add more abs; doubles count 1.5×. 25 skills make one estimated set. Recovery is an estimate too: a set's load fades over 48 hours, or 72 hours for quads, hamstrings, glutes, back and chest, and 6 recent sets count as fully loaded.</p>
+      </details>
+    </section>
+
+    
+    <div class="card" id="gym-log">
+      <h2>Recent gym sessions</h2>
+      <div class="tbl">
+        <table data-source="gym" data-row-key="id">
+          <thead><tr><th data-field="date">Date</th><th data-field="title">Session</th><th class="num" data-field="exercises">Exercises</th><th class="num" data-field="sets">Sets</th><th class="num" data-field="volume">Volume (kg)</th></tr></thead>
+          <tbody data-draw="gymRows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    
+  </section>
+
+  <!-- ───────── TRAMPOLINE ───────── -->
+  <section class="pane" id="tab-trampoline" hidden>
+    <h1 class="ttl big1">Trampoline</h1>
+    <div role="button" tabindex="0" class="tile2 wide" data-open="metric:skills"><span class="tn">Trampoline skills / wk<span class="chev">›</span></span><span class="tb" data-draw="pwTile" data-m="skills" data-source="weekly"></span></div>
+    <div class="card" id="tramp-skills" data-embeddable>
+      <span class="ch"><span>Skills per session</span><span class="mut sm" data-draw="rangeLabel">—</span></span>
+      <div class="chart ml-bars" data-draw="skillBars" data-source="daily_load"></div>
+      <p class="sub">Uses the same 7, 30 or 90 days as Muscle Load on the Workouts page.</p>
+    </div>
+    <div class="card" id="tof-chart" data-embeddable>
+      <h2>Routine time of flight in scored routines</h2>
+      <p class="sub">Individual routines only; synchro scores are left out.</p>
+      <div class="legend"><span><span class="sw" data-draw="swComp"></span>Competition</span><span><span class="sw" data-draw="swPrac"></span>Practice</span></div>
+      <div class="chart" data-draw="tofChart" data-source="scores"></div>
+    </div>
+
+    
+    <div class="card" id="scores-log">
+      <h2>Recent scores</h2>
+      <div class="tbl">
+        <table data-source="scores" data-row-key="id">
+          <thead><tr><th data-field="date">Date</th><th data-field="event">Event</th><th data-field="routine">Routine</th><th class="num" data-field="execution">E</th><th class="num" data-field="difficulty">DD</th><th class="num" data-field="tof">ToF</th><th class="num" data-field="total">Total</th></tr></thead>
+          <tbody data-draw="scoreRows"></tbody>
+        </table>
+      </div>
+    </div>
+  
+  </section>
+
+  <!-- ───────── DETAIL: METRIC ───────── -->
+  <section class="pane detail" id="tab-d-metric" hidden>
+    <header class="dhead"><button type="button" class="d-back" aria-label="Back">‹</button><h1 class="dttl" data-draw="dTitle">—</h1><span></span></header>
+    <span data-draw="dMode"></span>
+    <div class="dhero" data-draw="dHead" data-source="daily weight weekly stress"></div>
+    <div class="chart dchart" data-draw="dChart" data-source="daily weight weekly stress"></div>
+    <div class="seg d-range" data-kind="days" role="group" aria-label="Range">
+      <button type="button" class="is-on" data-range="7">7 Days</button><button type="button" data-range="14">14 Days</button><button type="button" data-range="30">30 Days</button><button type="button" data-range="60">60 Days</button>
+    </div>
+    <div class="seg d-range" data-kind="weeks" role="group" aria-label="Range" hidden>
+      <button type="button" data-range="4">4 Weeks</button><button type="button" class="is-on" data-range="8">8 Weeks</button><button type="button" data-range="12">12 Weeks</button><button type="button" data-range="24">24 Weeks</button>
+    </div>
+    <div class="wnav"><button type="button" class="d-step" data-step="-1" aria-label="Earlier">‹</button><span data-draw="dWindow">—</span><button type="button" class="d-step" data-step="1" aria-label="Later">›</button></div>
+    <div class="card sugg"><p data-draw="dInsight" data-source="daily weight weekly stress">—</p></div>
+    <div class="card only-stress" hidden><h2>What's driving it</h2><ul class="brk" data-draw="stressWhy" data-source="stress"></ul></div>
+    <h2 class="sec">Learn More</h2>
+    <div class="card"><span data-draw="dAbout"></span>
+      <p class="sub" data-about="recovery" hidden>Recovery is Whoop's score for how ready your body is, from HRV, resting heart rate, breathing rate and sleep. Green days suit hard training; red days suit light technique work.</p>
+      <p class="sub" data-about="hrv" hidden>HRV is the variation between heartbeats while you sleep. Higher than your normal usually means you're well recovered; a drop of more than about 10% often follows hard days, poor sleep, travel or getting sick.</p>
+      <p class="sub" data-about="rhr" hidden>Resting heart rate is measured during deep sleep. A few beats above your normal often means fatigue, stress, a late meal or alcohol, or an illness starting.</p>
+      <p class="sub" data-about="resp" hidden>Breathing rate during sleep is very steady for each person. A rise of 1 breath per minute or more is one of the earliest signs of getting sick.</p>
+      <p class="sub" data-about="spo2" hidden>Blood oxygen while you sleep. 95–100% is normal at sea level; it drops a little at altitude.</p>
+      <p class="sub" data-about="skin" hidden>Skin temperature during sleep. What matters is the change from your normal: a rise of half a degree or more often comes with illness.</p>
+      <p class="sub" data-about="strain" hidden>Exertion is Whoop's day strain, from 0 to 21. It counts everything, trampoline, gym and walking. The strain coach on the Today page sets a target range from your recovery.</p>
+      <p class="sub" data-about="sleep" hidden>Hours actually asleep in your main sleep, not counting naps or time awake in bed.</p>
+      <p class="sub" data-about="perf" hidden>Sleep quality is Whoop's sleep performance: how much of the sleep you needed you actually got.</p>
+      <p class="sub" data-about="deep" hidden>Deep (slow-wave) sleep is when your body releases growth hormone and repairs muscle. Most of it comes early in the night.</p>
+      <p class="sub" data-about="rem" hidden>REM sleep is when your brain consolidates what you learned, including new skills. Most of it comes late in the night, so cutting sleep short cuts REM first.</p>
+      <p class="sub" data-about="stress" hidden>Whoop doesn't share its Stress Monitor with other apps, so this is the hub's own estimate. It starts at 35 and rises when your overnight HRV is below your 30-day normal, your resting HR or breathing rate is above it, or your last week's training is much harder than usual. It falls when those go the other way. It's one score per day from your sleep, not a live reading like Whoop's.</p>
+      <p class="sub" data-about="weight" hidden>Morning weight from your Withings scale.</p>
+      <p class="sub" data-about="z13" hidden>Minutes in heart-rate zones 1–3 across all Whoop workouts in the week: easy to moderate aerobic work that builds your base.</p>
+      <p class="sub" data-about="z45" hidden>Minutes in heart-rate zones 4–5 in the week: hard efforts. Trampoline routines and sprints land here.</p>
+      <p class="sub" data-about="hours" hidden>Total time in Whoop workouts in the week, including trampoline sessions.</p>
+      <p class="sub" data-about="gym" hidden>Working sets logged in Hevy in the week.</p>
+      <p class="sub" data-about="skills" hidden>Trampoline skills logged in your Trampoline Note training menu in the week, with routines and connections counted skill by skill.</p>
+    </div>
+  </section>
+
+  <!-- ───────── DETAIL: SLEEP ───────── -->
+  <section class="pane detail" id="tab-d-sleep" hidden>
+    <header class="dhead"><button type="button" class="d-back" aria-label="Back">‹</button><h1 class="dttl">Sleep</h1><span></span></header>
+    <div class="card" id="last-night" data-embeddable>
+      <h2>Last night</h2>
+      <p class="sub" data-draw="lastNightDate" data-source="sleep">—</p>
+      <div class="stagebar" data-draw="stageBar" data-source="sleep" role="img" aria-label="Share of the night in deep, REM, light sleep and awake"></div>
+      <div class="tiles">
+        <div class="tile"><span class="lbl"><span class="sw" data-draw="swDeep"></span>Deep</span><span class="v" data-draw="stage" data-k="deep" data-source="sleep" data-field="deep" data-row="0">—</span><span class="delta" data-draw="stagePct" data-k="deep" data-source="sleep">—</span></div>
+        <div class="tile"><span class="lbl"><span class="sw" data-draw="swRem"></span>REM</span><span class="v" data-draw="stage" data-k="rem" data-source="sleep" data-field="rem" data-row="0">—</span><span class="delta" data-draw="stagePct" data-k="rem" data-source="sleep">—</span></div>
+        <div class="tile"><span class="lbl"><span class="sw" data-draw="swLight"></span>Light</span><span class="v" data-draw="stage" data-k="light" data-source="sleep" data-field="light" data-row="0">—</span><span class="delta" data-draw="stagePct" data-k="light" data-source="sleep">—</span></div>
+        <div class="tile"><span class="lbl"><span class="sw" data-draw="swAwake"></span>Awake</span><span class="v" data-draw="stage" data-k="awake" data-source="sleep" data-field="awake" data-row="0">—</span><span class="delta" data-draw="stagePct" data-k="awake" data-source="sleep">—</span></div>
+      </div>
+      <div class="tiles">
+        <div class="tile"><span class="lbl">Efficiency</span><span class="v" data-draw="sleepStat" data-k="efficiency" data-source="sleep" data-field="efficiency" data-row="0">—</span></div>
+        <div class="tile"><span class="lbl">Sleep cycles</span><span class="v" data-draw="sleepStat" data-k="cycles" data-source="sleep" data-field="cycles" data-row="0">—</span></div>
+        <div class="tile"><span class="lbl">Disturbances</span><span class="v" data-draw="sleepStat" data-k="disturbances" data-source="sleep" data-field="disturbances" data-row="0">—</span></div>
+        <div class="tile"><span class="lbl">Whoop's sleep need</span><span class="v" data-draw="sleepStat" data-k="needWhoop" data-source="sleep" data-field="needWhoop" data-row="0">—</span></div>
+      </div>
+      <p class="sub">Deep sleep is when your body repairs muscle; REM is when your brain sorts out what you learned, like new skills.</p>
+    </div>
+    
+    <div class="grid2">
+      <div class="card" id="sleep-need" data-embeddable>
+        <h2>Tonight's sleep need</h2>
+        <div class="need">
+          <span class="big" data-draw="needBig" data-source="sleep_coach" data-field="need" data-row="0">—</span>
+          <span class="sub">To wake at your usual <b data-draw="wakeTime" data-source="sleep_coach" data-field="wake" data-row="0">—</b>, be in bed by about <b data-draw="bedTime" data-source="sleep_coach" data-field="bedtime" data-row="0">—</b>.</span>
+        </div>
+        <ul class="brk" data-draw="needParts" data-source="sleep_coach"></ul>
+      </div>
+      <div class="card" id="sleep-stats" data-embeddable>
+        <h2>Sleep health</h2>
+        <div class="tiles">
+          <div class="tile"><span class="lbl">30-night average</span><span class="v" data-draw="sleepAvg" data-source="sleep_avg" data-field="avg" data-row="0">—</span><span class="delta">Target <span data-draw="target">—</span></span></div>
+          <div class="tile"><span class="lbl">Nights under 6 h</span><span class="v" data-draw="under6" data-source="sleep_avg" data-field="under6" data-row="0">—</span><span class="delta">Last 30 nights</span></div>
+          <div class="tile"><span class="lbl">Sleep debt</span><span class="v" data-draw="debt" data-source="sleep_coach" data-field="debt" data-row="0">—</span><span class="delta">Short of target, last 3 nights</span></div>
+          <div class="tile"><span class="lbl">Consistency</span><span class="v" data-draw="consistency" data-source="sleep_coach" data-field="consistency" data-row="0">—</span><span class="delta">Bed and wake times, last 4 nights</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="sleep-chart" data-embeddable>
+      <h2>Sleep stages, last 30 nights</h2>
+      <div class="legend"><span><span class="sw" data-draw="swDeep"></span>Deep</span><span><span class="sw" data-draw="swRem"></span>REM</span><span><span class="sw" data-draw="swLight"></span>Light</span><span><span class="sw" data-draw="swNap"></span>Naps</span><span>Dashed line: <span data-draw="target2">—</span> target</span></div>
+      <div class="chart" data-draw="sleepChart" data-source="sleep"></div>
+    </div>
+
+    <div class="card" id="sleep-times" data-embeddable>
+      <h2>When you slept, last 21 nights</h2>
+      <p class="sub">Each bar runs from falling asleep to waking, in your phone's time zone. Lined-up bars mean a steady body clock.</p>
+      <div class="chart" data-draw="sleepTimes" data-source="sleep"></div>
+    </div>
+  
+  </section>
+
+  <!-- ───────── DETAIL: TRAINING LOAD ───────── -->
+  <section class="pane detail" id="tab-d-load" hidden>
+    <header class="dhead"><button type="button" class="d-back" aria-label="Back">‹</button><h1 class="dttl">Training Load</h1><span></span></header>
+    <div class="card" id="form" data-embeddable>
+      <h2>Fitness, fatigue and form</h2>
+      <div class="tiles">
+        <div class="tile"><span class="lbl">Fitness</span><span class="v" data-draw="pmcVal" data-k="fitness" data-source="pmc" data-field="fitness" data-row="0">—</span><span class="delta">42-day load</span></div>
+        <div class="tile"><span class="lbl">Fatigue</span><span class="v" data-draw="pmcVal" data-k="fatigue" data-source="pmc" data-field="fatigue" data-row="0">—</span><span class="delta">7-day load</span></div>
+        <div class="tile"><span class="lbl">Form</span><span class="v" data-draw="pmcVal" data-k="formPct" data-source="pmc" data-field="formPct" data-row="0">—</span><span class="delta" data-draw="formZone" data-source="pmc">—</span></div>
+        <div class="tile"><span class="lbl">Load ratio</span><span class="v" data-draw="pmcVal" data-k="acwr" data-source="pmc" data-field="acwr" data-row="0">—</span><span class="delta" data-draw="acwrZone" data-source="pmc">—</span></div>
+      </div>
+      <div class="legend"><span><span class="sw" data-draw="swFit"></span>Fitness</span><span><span class="sw" data-draw="swFat"></span>Fatigue</span><span><span class="sw" data-draw="swForm"></span>Form (% of fitness)</span></div>
+      <div class="chart" data-draw="pmcChart" data-source="pmc"></div>
+      <details>
+        <summary>How this works</summary>
+        <p>Each day's load comes from your Whoop strain, which already includes trampoline, gym and everything else you wear it for. Because strain gets harder to raise as it climbs, load goes up with strain squared: a strain of 18 counts as about 1.4 times the load of 15, and 21 as about twice. Fitness is your load averaged over about 6 weeks and fatigue over about a week, the same idea as PeakWatch's CTL and ATL. Form is fitness minus fatigue as a percentage of fitness: around 0 is balanced, −10 to −30% is a building block, below −30% is a lot more than you're used to, and above +10% is fresh, like after a taper. Load ratio is the last 7 days against the last 28: 0.8 to 1.3 is the usual safe zone, and above 1.5 is a jump in load that's linked to more injuries. The first few weeks are less reliable because there's only 90 days of Whoop history.</p>
+      </details>
+    </div>
+
+    
+    <div class="card" id="strain-chart" data-embeddable>
+      <h2>Daily strain, last 30 days</h2>
+      <div class="chart" data-draw="strainChart" data-source="daily"></div>
+    </div>
+
+    
+  </section>
+
+  <!-- ───────── DETAIL: EXERTION ───────── -->
+  <section class="pane detail" id="tab-d-exertion" hidden>
+    <header class="dhead"><button type="button" class="d-back" aria-label="Back">‹</button><h1 class="dttl">Exertion</h1><span></span></header>
+    <div class="card" id="strain-coach" data-embeddable>
+      <h2>Strain coach</h2>
+      <p class="sub">How hard to go, from your recovery and your recent load (0 to 21, like Whoop). The band is the target; the dot is where you are.</p>
+      <div class="sc" data-draw="strainCoach" data-source="coach"></div>
+      <span data-draw="adviceSel" data-source="coach"></span>
+      <p class="advice" data-advice="push" hidden>Recovery is green. Your body can take a hard day: full routines, new skills or a heavy leg session.</p>
+      <p class="advice" data-advice="maintain" hidden>Recovery is yellow. Train as planned, but keep full routines and maximal jumps to a moderate number.</p>
+      <p class="advice" data-advice="restore" hidden>Recovery is red. Keep it light today: technique drills, short turns and mobility, and get to bed early.</p>
+      <p class="advice" data-advice="overreach" hidden>Your recent load is well above what you're used to (form below −30%), so the target is one step lower than recovery alone would give. Plan a lighter day soon.</p>
+      <p class="advice" data-advice="none" hidden>No Whoop recovery for this day yet.</p>
+    </div>
+
+    
+    <div role="button" tabindex="0" class="tile2 wide" data-open="metric:strain"><span class="tn">Exertion trend<span class="chev">›</span></span><span class="tb" data-draw="pwTile" data-m="strain" data-source="daily"></span></div>
+    <div class="card" id="strain-chart-2" data-embeddable>
+      <h2>Daily strain, last 30 days</h2>
+      <div class="chart" data-draw="strainChart" data-source="daily"></div>
+    </div>
+
+    
+  </section>
+
+  <!-- ───────── DETAIL: BODY ENERGY ───────── -->
+  <section class="pane detail" id="tab-d-energy" hidden>
+    <header class="dhead"><button type="button" class="d-back" aria-label="Back">‹</button><h1 class="dttl">Body Energy</h1><span></span></header>
+    <div class="card"><div class="chart" data-draw="energyChart" data-source="recovery sleep whoop_workouts"></div></div>
+    <div class="card"><p class="sub">Body Energy is this page's own estimate, not a Whoop number. It starts at your morning recovery score, drains slowly while you're awake and faster during workouts (more for higher strain), so you can see how much you've spent through the day. It's a guide, not a measurement.</p></div>
+  </section>
+
+  <details id="notes">
+    <summary>About these numbers</summary>
+    <p>Recovery, HRV, resting heart rate, sleep stages, breathing rate, blood oxygen, skin temperature, strain and workouts come from Whoop. Weight comes from your Withings scale. Gym sessions come from Hevy, and trampoline sessions, scores and time of flight from Trampoline Note. The strain target, sleep need, bedtime, consistency, fitness, fatigue and form are this page's own estimates built the way Whoop and PeakWatch describe theirs, not the apps' exact formulas. Sleep need starts from your 8.5 h target, adds up to about half an hour after a hard day and a third of your sleep debt from the last 3 nights (at most 1.5 h), and takes off naps.</p>
+  </details>
+
+  <nav class="tabbar" role="tablist" aria-label="Sections">
+    <button type="button" class="tab is-on" data-tab="today" role="tab" aria-selected="true"><span class="ti">▣</span>Today</button>
+    <button type="button" class="tab" data-tab="health" role="tab" aria-selected="false"><span class="ti">♡</span>Health</button>
+    <button type="button" class="tab" data-tab="journal" role="tab" aria-selected="false"><span class="ti">◎</span>Journal</button>
+    <button type="button" class="tab" data-tab="workouts" role="tab" aria-selected="false"><span class="ti">ϟ</span>Workouts</button>
+    <button type="button" class="tab" data-tab="trampoline" role="tab" aria-selected="false"><span class="ti">▽</span>Trampoline</button>
+  </nav>
+</div>

@@ -20,6 +20,9 @@ declare module "express-session" {
     // Set when WHOOP sign-in started from the iOS app, so the callback
     // returns to the app instead of the website.
     whoopReturnToApp?: boolean;
+    // Same two, for "Sign in with Withings" (Health hub).
+    withingsOauthState?: { value: string; expiresAt: number };
+    withingsReturnToApp?: boolean;
   }
 }
 

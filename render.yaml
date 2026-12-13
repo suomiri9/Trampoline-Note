@@ -48,5 +48,12 @@ services:
         sync: false
       - key: WHOOP_CLIENT_SECRET
         sync: false
+      # Withings developer app for the Health hub's scale link. Callback URLs to
+      # register: https://trampolinenote.com/api/withings/callback and
+      # https://trampoline-note.onrender.com/api/withings/callback
+      - key: WITHINGS_CLIENT_ID
+        sync: false
+      - key: WITHINGS_CLIENT_SECRET
+        sync: false
       - key: RESET_EMAIL_FROM
         sync: false

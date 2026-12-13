@@ -215,6 +215,7 @@ const PrivacyPage = lazyPage(() => import("@/pages/privacy"));
 const ScorePage = lazyPage(() => import("@/pages/score"));
 const SettingsPage = lazyPage(() => import("@/pages/settings"));
 const WhoopPage = lazyPage(() => import("@/pages/whoop"));
+const HealthPage = lazyPage(() => import("@/pages/health"));
 const CoachPage = lazyPage(() => import("@/pages/coach"));
 const TofPage = lazyPage(() => import("@/pages/tof"));
 const TofSkillPage = lazyPage(() => import("@/pages/tof-skill"));
@@ -228,7 +229,7 @@ const ExecutionRoutinePage = lazyPage(() => import("@/pages/execution-routine"))
 const ExecutionSkillPage = lazyPage(() => import("@/pages/execution-skill"));
 import { useAuth } from "@/hooks/use-auth";
 import { cn } from "@/lib/utils";
-import { LayoutDashboard, Target, Layers, BarChart3, Trophy, Loader2, Settings, HeartPulse, Bot, MoreHorizontal, Timer, ClipboardCheck } from "lucide-react";
+import { LayoutDashboard, Target, Layers, BarChart3, Trophy, Loader2, Settings, HeartPulse, Bot, MoreHorizontal, Timer, ClipboardCheck, Activity } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -257,6 +258,7 @@ function Navigation() {
   ];
 
   const moreItems = [
+    { href: "/health", label: "Health", icon: Activity, iconColor: "text-orange-500 dark:text-orange-400" },
     { href: "/whoop", label: "WHOOP", icon: HeartPulse, iconColor: "text-rose-600 dark:text-rose-400" },
     { href: "/coach", label: "Coach", icon: Bot, iconColor: "text-cyan-600 dark:text-cyan-400" },
     { href: "/tof", label: "ToF", icon: Timer, iconColor: "text-amber-600 dark:text-amber-400" },
@@ -387,6 +389,7 @@ function Router() {
         <Route path="/routines" component={RoutinesPage} />
         <Route path="/routines/:id" component={RoutineDetailPage} />
         <Route path="/whoop" component={WhoopPage} />
+        <Route path="/health" component={HealthPage} />
         <Route path="/coach" component={CoachPage} />
         <Route path="/tof" component={TofPage} />
         <Route path="/tof/compare" component={TrackerComparePage} />
