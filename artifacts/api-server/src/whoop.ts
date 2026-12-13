@@ -198,6 +198,10 @@ export interface WhoopDashboardData {
     recoveryScore: number | null;
     restingHeartRate: number | null;
     hrvMs: number | null;
+    /** Blood oxygen %, WHOOP 4.0+ only. */
+    spo2Pct: number | null;
+    /** Skin temperature in °C, WHOOP 4.0+ only. */
+    skinTempC: number | null;
   }>;
   sleep: Array<{
     date: string;
@@ -206,12 +210,31 @@ export interface WhoopDashboardData {
     nap: boolean;
     asleepHours: number | null;
     performancePct: number | null;
+    inBedHours: number | null;
+    awakeHours: number | null;
+    lightHours: number | null;
+    deepHours: number | null;
+    remHours: number | null;
+    sleepCycles: number | null;
+    disturbances: number | null;
+    respiratoryRate: number | null;
+    consistencyPct: number | null;
+    efficiencyPct: number | null;
+    /** WHOOP's own sleep need for this sleep, split into its parts (hours). */
+    sleepNeed: {
+      baselineHours: number;
+      fromDebtHours: number;
+      fromStrainHours: number;
+      fromNapHours: number;
+      totalHours: number;
+    } | null;
   }>;
   cycles: Array<{
     date: string;
     strain: number | null;
     avgHeartRate: number | null;
     maxHeartRate: number | null;
+    kilojoules: number | null;
   }>;
   workouts: Array<{
     id: string;
@@ -221,8 +244,19 @@ export interface WhoopDashboardData {
     durationMin: number;
     strain: number | null;
     avgHeartRate: number | null;
+    maxHeartRate: number | null;
+    kilojoules: number | null;
+    /** Minutes in WHOOP heart-rate zones 0–5. */
+    zoneMinutes: [number, number, number, number, number, number] | null;
   }>;
 }
+
+const H = 3_600_000;
+const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
+const hours = (v: unknown): number | null => {
+  const n = num(v);
+  return n == null ? null : n / H;
+};
 
 function dayKey(iso: string): string {
   return typeof iso === "string" ? iso.substring(0, 10) : "";
@@ -239,6 +273,29 @@ function localDayKey(iso: string, tz?: string | null): string {
     if (m) offMs = (m[1] === "-" ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3])) * 60000;
   }
   return new Date(t + offMs).toISOString().substring(0, 10);
+}
+
+function sleepNeedOf(n: any): WhoopDashboardData["sleep"][number]["sleepNeed"] {
+  if (!n || num(n.baseline_milli) == null) return null;
+  const baselineHours = n.baseline_milli / H;
+  const fromDebtHours = (num(n.need_from_sleep_debt_milli) ?? 0) / H;
+  const fromStrainHours = (num(n.need_from_recent_strain_milli) ?? 0) / H;
+  // WHOOP reports the nap credit as a negative number.
+  const fromNapHours = (num(n.need_from_recent_nap_milli) ?? 0) / H;
+  return {
+    baselineHours,
+    fromDebtHours,
+    fromStrainHours,
+    fromNapHours,
+    totalHours: baselineHours + fromDebtHours + fromStrainHours + fromNapHours,
+  };
+}
+
+function zoneMinutesOf(z: any): WhoopDashboardData["workouts"][number]["zoneMinutes"] {
+  if (!z) return null;
+  const keys = ["zero", "one", "two", "three", "four", "five"];
+  const out = keys.map((k) => Math.round(((num(z[`zone_${k}_milli`]) ?? 0) / 60000) * 10) / 10);
+  return out as [number, number, number, number, number, number];
 }
 
 export async function getWhoopDashboardData(userId: string, days: number): Promise<WhoopDashboardData> {
@@ -282,6 +339,8 @@ export async function getWhoopDashboardData(userId: string, days: number): Promi
       recoveryScore: r.score?.recovery_score ?? null,
       restingHeartRate: r.score?.resting_heart_rate ?? null,
       hrvMs: r.score?.hrv_rmssd_milli ?? null,
+      spo2Pct: num(r.score?.spo2_percentage),
+      skinTempC: num(r.score?.skin_temp_celsius),
     }))
     .sort((a, b) => a.date.localeCompare(b.date));
 
@@ -303,6 +362,17 @@ export async function getWhoopDashboardData(userId: string, days: number): Promi
         nap: !!s.nap,
         asleepHours: asleepMilli != null ? asleepMilli / 3_600_000 : null,
         performancePct: s.score?.sleep_performance_percentage ?? null,
+        inBedHours: hours(st?.total_in_bed_time_milli),
+        awakeHours: hours(st?.total_awake_time_milli),
+        lightHours: hours(st?.total_light_sleep_time_milli),
+        deepHours: hours(st?.total_slow_wave_sleep_time_milli),
+        remHours: hours(st?.total_rem_sleep_time_milli),
+        sleepCycles: num(st?.sleep_cycle_count),
+        disturbances: num(st?.disturbance_count),
+        respiratoryRate: num(s.score?.respiratory_rate),
+        consistencyPct: num(s.score?.sleep_consistency_percentage),
+        efficiencyPct: num(s.score?.sleep_efficiency_percentage),
+        sleepNeed: sleepNeedOf(s.score?.sleep_needed),
       };
     })
     .sort((a, b) => a.date.localeCompare(b.date));
@@ -321,6 +391,7 @@ export async function getWhoopDashboardData(userId: string, days: number): Promi
       strain: c.score?.strain ?? null,
       avgHeartRate: c.score?.average_heart_rate ?? null,
       maxHeartRate: c.score?.max_heart_rate ?? null,
+      kilojoules: num(c.score?.kilojoule),
     }))
     .sort((a, b) => a.date.localeCompare(b.date));
 
@@ -334,6 +405,9 @@ export async function getWhoopDashboardData(userId: string, days: number): Promi
       durationMin: Math.max(0, Math.round((new Date(w.end).getTime() - new Date(w.start).getTime()) / 60000)),
       strain: w.score?.strain ?? null,
       avgHeartRate: w.score?.average_heart_rate ?? null,
+      maxHeartRate: num(w.score?.max_heart_rate),
+      kilojoules: num(w.score?.kilojoule),
+      zoneMinutes: zoneMinutesOf(w.score?.zone_durations),
     }))
     .sort((a, b) => b.start.localeCompare(a.start));
 

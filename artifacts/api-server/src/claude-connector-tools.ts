@@ -383,7 +383,7 @@ export function buildConnectorTools(src: ConnectorSource): ToolDef[] {
     {
       name: "get_whoop",
       description:
-        "WHOOP data the app has linked: daily recovery (score, resting HR, HRV), sleep, day strain and workouts for the last 7, 30, 90 or 180 days.",
+        "WHOOP data the app has linked for the last 7, 30, 90 or 180 days: daily recovery (score, resting HR, HRV, blood oxygen, skin temperature), sleep (hours asleep, light/deep/REM/awake stages, sleep cycles, disturbances, respiratory rate, consistency, efficiency and WHOOP's own sleep need split into baseline, debt, strain and nap credit), day strain and energy, and workouts (strain, average and max heart rate, energy and minutes in heart-rate zones 0–5).",
       inputSchema: {
         type: "object",
         properties: { days: { type: "number", enum: [7, 30, 90, 180], description: "Window in days (default 30)" } },
