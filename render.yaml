@@ -25,7 +25,7 @@ services:
       - key: SERVE_STATIC
         value: "true"
       - key: APP_BASE_URL
-        value: https://trampolinenote.com
+        value: https://trampoline-note.onrender.com
       # Where the iOS app reaches the API (see trampoline/src/lib/native-app.ts).
       - key: APP_API_ORIGIN
         value: https://trampoline-note.onrender.com
