@@ -32,6 +32,26 @@ app.use(
     },
   }),
 );
+// trampolinenote.com is being retired. While it still points here, send
+// people who open a page there to the same page on APP_BASE_URL, so bookmarks
+// keep working. Only page loads move: API calls are left alone so nothing
+// already in flight (a sign-in, a save) breaks.
+const RETIRED_HOSTS = new Set(["trampolinenote.com", "www.trampolinenote.com"]);
+app.use((req, res, next) => {
+  if (!["GET", "HEAD"].includes(req.method) || req.path.startsWith("/api/")) return next();
+  const host = (req.get("x-forwarded-host")?.split(",")[0] ?? req.get("host") ?? "")
+    .trim()
+    .toLowerCase()
+    .replace(/:\d+$/, "");
+  const target = process.env.APP_BASE_URL?.replace(/\/+$/, "");
+  if (!RETIRED_HOSTS.has(host) || !target) return next();
+  try {
+    if (new URL(target).hostname === host) return next();
+  } catch {
+    return next();
+  }
+  res.redirect(301, `${target}${req.originalUrl}`);
+});
 app.use(appCors);
 app.use((req, res, next) => {
   if (["GET", "HEAD", "OPTIONS"].includes(req.method)) return next();
